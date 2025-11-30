@@ -22,13 +22,13 @@ with open(PATH, "r+") as file:
     print(file.tell())
     file.write("\nhello, world new!")
 
-    file.write("\nWelcome to file handling in Python.")
+    file.write("\nWelcome to file handling in Python.\n")
 
 # file.close()
 
 #append file
 #file pointer at end of file
-    file.seek(2)
+    file.seek(0,2)
     file.write("\nThis line is appended.")
 
 # delete file
@@ -44,3 +44,15 @@ def append_file(content):
         file.write(content)
     return file
 # append_file(content)
+
+#seek functions
+with open(PATH, "r+") as file:
+    print("\nSeek Function Demonstration:")
+    file.readline()
+    print(file.tell())
+    file.readline()
+    print(file.tell())
+    file.seek(0,2)
+    print(file.tell())
+    file.seek(0)
+    print(file.tell())  
