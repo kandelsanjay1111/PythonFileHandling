@@ -2,12 +2,11 @@ PATH = "sample.txt"
 
 import os
 #with syntax
-with open(PATH, "a+") as file:
+with open(PATH, "r+") as file:
     content = file.read()
-    file.seek(0)
     print(content)
-    #read file specific number of characters
-    # print(file.read(10))
+    # read file specific number of characters
+    print(file.read(10))
 
     print(file.readline())
 
@@ -18,26 +17,30 @@ with open(PATH, "a+") as file:
 #write file 
 
 # move file pointer at beginning of file
+    print(file.tell())
     file.seek(0)
-    file.write("hello, world!")
+    print(file.tell())
+    file.write("\nhello, world new!")
 
     file.write("\nWelcome to file handling in Python.")
 
 # file.close()
 
-    print(file)
-
 #append file
 #file pointer at end of file
-    file.seek(0)
+    file.seek(2)
     file.write("\nThis line is appended.")
-    file.close()
 
 # delete file
-# if os.path.exists(PATH):
-#     os.remove(PATH)
+def delete_file():
+    if os.path.exists(PATH):
+        os.remove(PATH)
+    else:
+        print("The file does not exist.")
 
 content = "\n Appending a new line."
 def append_file(content):
     with open(PATH, "a") as file:
         file.write(content)
+    return file
+# append_file(content)
